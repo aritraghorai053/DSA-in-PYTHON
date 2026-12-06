@@ -4,21 +4,21 @@ class Solution:
         s_largest = float("-inf")
         t_largest = float("-inf")
 
-        for num in nums:
-            if num == largest or num == s_largest or num == t_largest:
+        for i in range(len(nums)):
+            if nums[i] == largest or nums[i] == s_largest or nums[i] == t_largest:
                 continue
 
-            if num > largest:
+            if nums[i] > largest:
                 t_largest = s_largest
                 s_largest = largest
-                largest = num
+                largest = nums[i]
 
-            elif num > s_largest:
+            elif nums[i] > s_largest:
                 t_largest = s_largest
-                s_largest = num
+                s_largest = nums[i]
 
-            elif num > t_largest:
-                t_largest = num
+            elif nums[i] > t_largest:
+                t_largest = nums[i]
 
         if t_largest == float("-inf"):
             return largest
