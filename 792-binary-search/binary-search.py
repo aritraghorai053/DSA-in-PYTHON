@@ -9,7 +9,6 @@ class Solution:
 
             if nums[mid] == target:
                 return mid
-                break
             elif nums[mid] < target:
                 low = mid + 1
             else:
