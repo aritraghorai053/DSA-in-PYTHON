@@ -1,11 +1,13 @@
 class Solution:
     def removeDuplicates(self, nums: list[int]) -> int:
         n = len(nums)
-        i = 0
+        freq_map = {}
 
-        for j in range (1, n):
-            if nums[i] != nums[j]:
-                i += 1
-                nums[i] = nums[j]
-
-        return i + 1
+        for i in range (0, n):
+            freq_map[nums[i]] = 0
+        
+        j = 0
+        for k in freq_map:
+            nums[j] = k
+            j += 1
+        return j
