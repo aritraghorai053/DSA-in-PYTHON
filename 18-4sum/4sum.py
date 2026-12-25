@@ -1,18 +1,39 @@
 class Solution:
     def fourSum(self, nums: list[int], target: int) -> list[list[int]]:
         n = len(nums)
-        result = set()
+        nums.sort()
+        result = []
 
         for i in range(n):
-            for j in range(i+1, n):
-                my_set = set()
+            if i > 0 and nums[i] == nums[i - 1]:
+                continue
 
-                for k in range(j+1, n):
-                    required = target - (nums[i] + nums[j] + nums[k])
+            for j in range(i + 1, n):
+                if j > i + 1 and nums[j] == nums[j - 1]:
+                    continue
 
-                    if required in my_set:
-                        temp = [nums[i], nums[j], nums[k], required]
-                        temp.sort()
-                        result.add(tuple(temp))
-                    my_set.add(nums[k])
-        return [list(ans) for ans in result]
+                left = j + 1
+                right = n - 1
+
+                while left < right:
+                    total = nums[i] + nums[j] + nums[left] + nums[right]
+
+                    if total == target:
+                        result.append([nums[i], nums[j], nums[left], nums[right]])
+
+                        left += 1
+                        right -= 1
+
+                        while left < right and nums[left] == nums[left - 1]:
+                            left += 1
+
+                        while left < right and nums[right] == nums[right + 1]:
+                            right -= 1
+
+                    elif total < target:
+                        left += 1
+
+                    else:
+                        right -= 1
+
+        return result
