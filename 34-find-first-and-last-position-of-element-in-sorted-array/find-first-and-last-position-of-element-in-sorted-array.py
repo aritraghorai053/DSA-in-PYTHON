@@ -3,6 +3,8 @@ class Solution:
         n = len(nums)
         first = -1
         last = -1
+        # first Occurance
+
         low = 0
         high = n - 1
 
@@ -22,6 +24,8 @@ class Solution:
         low = 0
         high = n - 1
 
+        # last occurance
+        
         while low <= high:
             mid = (low + high) // 2
 
