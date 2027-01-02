@@ -6,16 +6,11 @@
 class Solution:
     def reverseList(self, head: ListNode | None) -> ListNode | None:
         temp = head
-        stack = []
-
+        prev = None
+        
         while temp != None:
-            stack.append(temp.val)
-            temp = temp.next
-
-        temp = head
-
-        while temp != None:
-            e = stack.pop()
-            temp.val = e
-            temp = temp.next
-        return head
+            front = temp.next
+            temp.next = prev
+            prev = temp
+            temp = front
+        return prev
